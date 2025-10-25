@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Login - Medical Record System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid;
+        }
+        .status-success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .status-error {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .status-warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        #console {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .log-error { color: #ef4444; }
+        .log-success { color: #10b981; }
+        .log-info { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Login Debug Tool</h1>
+        <p>This tool will help diagnose why the login button isn't working.</p>
+        
+        <div class="test-section">
+            <h3>Test 1: Check JavaScript Files</h3>
+            <div id="test1Result"></div>
+            <button onclick="test1()">Run Test</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test 2: Check API Configuration</h3>
+            <div id="test2Result"></div>
+            <button onclick="test2()">Run Test</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test 3: Check Database Connection</h3>
+            <div id="test3Result"></div>
+            <button onclick="test3()">Run Test</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test 4: Test Login API</h3>
+            <input type="text" id="testUsername" value="admin" placeholder="Username" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            <input type="password" id="testPassword" value="admin123" placeholder="Password" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            <button onclick="test4()">Test Login</button>
+            <div id="test4Result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Console Output</h3>
+            <div id="console"></div>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center;">
+            <button onclick="runAllTests()" style="background: #10b981; font-size: 16px; padding: 14px 28px;">Run All Tests</button>
+            <button onclick="location.href='index.html'" style="background: #6b7280;">Go to Login Page</button>
+        </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script>
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'log-error' : type === 'success' ? 'log-success' : 'log-info';
+            console.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function showResult(elementId, message, success) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="status status-${success ? 'success' : 'error'}">${message}</div>`;
+        }
+
+        function test1() {
+            log('Testing JavaScript files...', 'info');
+            let allLoaded = true;
+            let message = '';
+
+            // Check if config is loaded
+            if (typeof API_CONFIG !== 'undefined') {
+                log('✓ config.js loaded successfully', 'success');
+                message += '✓ config.js loaded<br>';
+            } else {
+                log('✗ config.js not loaded', 'error');
+                message += '✗ config.js NOT loaded<br>';
+                allLoaded = false;
+            }
+
+            // Check if api.js functions exist
+            if (typeof showLoading === 'function' && typeof hideLoading === 'function') {
+                log('✓ api.js loaded successfully', 'success');
+                message += '✓ api.js loaded<br>';
+            } else {
+                log('✗ api.js not loaded properly', 'error');
+                message += '✗ api.js NOT loaded<br>';
+                allLoaded = false;
+            }
+
+            showResult('test1Result', message, allLoaded);
+        }
+
+        function test2() {
+            log('Testing API configuration...', 'info');
+            
+            if (typeof API_CONFIG !== 'undefined') {
+                log('API Base URL: ' + API_CONFIG.BASE_URL, 'info');
+                log('Login Endpoint: ' + API_CONFIG.ENDPOINTS.LOGIN, 'info');
+                
+                const fullUrl = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.LOGIN;
+                log('Full Login URL: ' + fullUrl, 'info');
+                
+                showResult('test2Result', `
+                    ✓ API Configuration Found<br>
+                    <strong>Base URL:</strong> ${API_CONFIG.BASE_URL}<br>
+                    <strong>Login Endpoint:</strong> ${fullUrl}
+                `, true);
+            } else {
+                log('API_CONFIG not defined!', 'error');
+                showResult('test2Result', '✗ API_CONFIG is not defined. config.js may not be loaded.', false);
+            }
+        }
+
+        async function test3() {
+            log('Testing database connection...', 'info');
+            
+            try {
+                const response = await fetch('api/auth/check_session.php');
+                const text = await response.text();
+                log('Response: ' + text, 'info');
+                
+                if (text.includes('Connection error') || text.includes('Access denied')) {
+                    log('Database connection failed!', 'error');
+                    showResult('test3Result', `
+                        ✗ Database Connection Failed<br>
+                        <strong>Error:</strong> ${text.substring(0, 200)}<br>
+                        <strong>Solution:</strong> Run <a href="setup-database.php">Database Setup Tool</a>
+                    `, false);
+                } else {
+                    log('Database connection working', 'success');
+                    showResult('test3Result', '✓ Database connection is working', true);
+                }
+            } catch (error) {
+                log('Error testing database: ' + error.message, 'error');
+                showResult('test3Result', '✗ Error: ' + error.message, false);
+            }
+        }
+
+        async function test4() {
+            log('Testing login API...', 'info');
+            
+            const username = document.getElementById('testUsername').value;
+            const password = document.getElementById('testPassword').value;
+            
+            log(`Attempting login with username: ${username}`, 'info');
+            
+            try {
+                const url = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.LOGIN;
+                log(`POST to: ${url}`, 'info');
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const text = await response.text();
+                log('Response text: ' + text, 'info');
+                
+                try {
+                    const data = JSON.parse(text);
+                    
+                    if (data.success) {
+                        log('Login successful!', 'success');
+                        showResult('test4Result', `
+                            ✓ Login Successful!<br>
+                            <strong>User:</strong> ${data.data.full_name}<br>
+                            <strong>Role:</strong> ${data.data.role}<br>
+                            <strong>Status:</strong> Login button should work now!
+                        `, true);
+                    } else {
+                        log('Login failed: ' + data.message, 'error');
+                        showResult('test4Result', '✗ Login failed: ' + data.message, false);
+                    }
+                } catch (parseError) {
+                    log('Response is not JSON. Raw response: ' + text.substring(0, 500), 'error');
+                    
+                    if (text.includes('Connection error') || text.includes('Access denied')) {
+                        showResult('test4Result', `
+                            ✗ Database Connection Error<br>
+                            <strong>Fix:</strong> You need to configure the database password first.<br>
+                            <a href="setup-database.php" style="color: #4f46e5; text-decoration: underline;">Click here to run Database Setup</a>
+                        `, false);
+                    } else {
+                        showResult('test4Result', '✗ Invalid response from server: ' + text.substring(0, 200), false);
+                    }
+                }
+            } catch (error) {
+                log('Error during login test: ' + error.message, 'error');
+                showResult('test4Result', '✗ Error: ' + error.message, false);
+            }
+        }
+
+        function runAllTests() {
+            document.getElementById('console').innerHTML = '';
+            log('=== Running All Tests ===', 'info');
+            test1();
+            setTimeout(test2, 500);
+            setTimeout(test3, 1000);
+            setTimeout(test4, 1500);
+        }
+
+        // Auto-run all tests on load
+        window.onload = function() {
+            log('Debug tool loaded. Ready to test.', 'success');
+            setTimeout(runAllTests, 500);
+        };
+    </script>
+</body>
+</html>

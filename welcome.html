@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Medical Record System Setup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2::before {
+            content: '🏥';
+            font-size: 28px;
+        }
+        
+        .steps {
+            list-style: none;
+            counter-reset: step;
+        }
+        
+        .steps li {
+            counter-increment: step;
+            margin-bottom: 20px;
+            padding-left: 60px;
+            position: relative;
+        }
+        
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .steps li strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #1f2937;
+        }
+        
+        .steps li p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+        }
+        
+        .btn i {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .btn span {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .btn.primary { background: #4f46e5; }
+        .btn.success { background: #10b981; }
+        .btn.warning { background: #f59e0b; }
+        .btn.info { background: #3b82f6; }
+        
+        .credentials {
+            background: #fff3cd;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .credentials h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .credentials table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .credentials th,
+        .credentials td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .credentials th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 32px;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+        
+        .feature h4 {
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+        
+        .feature p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .alert {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .alert strong {
+            color: #991b1b;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Medical Record System</h1>
+            <p>Welcome! Let's get your system up and running</p>
+        </div>
+        
+        <div class="card">
+            <h2>Quick Installation Guide</h2>
+            <ol class="steps">
+                <li>
+                    <strong>Install XAMPP</strong>
+                    <p>Download from <a href="https://www.apachefriends.org/" target="_blank">apachefriends.org</a> and install to C:\xampp</p>
+                </li>
+                <li>
+                    <strong>Start Services</strong>
+                    <p>Open XAMPP Control Panel and click "Start" for both Apache and MySQL</p>
+                </li>
+                <li>
+                    <strong>Import Database</strong>
+                    <p>Go to <a href="http://localhost/phpmyadmin" target="_blank">phpMyAdmin</a>, click SQL tab, paste contents of database/medical_records.sql and click "Go"</p>
+                </li>
+                <li>
+                    <strong>Copy Project</strong>
+                    <p>Copy the entire "medical record" folder to C:\xampp\htdocs\</p>
+                </li>
+                <li>
+                    <strong>Verify Installation</strong>
+                    <p>Click the "System Check" button below to verify everything is working</p>
+                </li>
+                <li>
+                    <strong>Start Using</strong>
+                    <p>Login with the credentials below and start managing medical records!</p>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="card">
+            <h2>Quick Access</h2>
+            <div class="btn-group">
+                <a href="system-check.php" class="btn primary">
+                    <i class="fas fa-check-circle"></i>
+                    <span>System Check</span>
+                </a>
+                <a href="register.html" class="btn success">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register New User</span>
+                </a>
+                <a href="index.html" class="btn info">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login Page</span>
+                </a>
+                <a href="http://localhost/phpmyadmin" target="_blank" class="btn warning">
+                    <i class="fas fa-database"></i>
+                    <span>phpMyAdmin</span>
+                </a>
+            </div>
+            
+            <div class="credentials">
+                <h3>⚠️ Default Login Credentials</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>admin</strong></td>
+                            <td><strong>admin123</strong></td>
+                            <td>Administrator</td>
+                        </tr>
+                        <tr>
+                            <td><strong>dr.smith</strong></td>
+                            <td><strong>admin123</strong></td>
+                            <td>Doctor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>nurse.jane</strong></td>
+                            <td><strong>admin123</strong></td>
+                            <td>Nurse</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="alert">
+                <strong>⚠️ Security Notice:</strong> Please change these default passwords after your first login!
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Main Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h4>Patient Management</h4>
+                    <p>Add, edit, search patients</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>Appointments</h4>
+                    <p>Schedule & track visits</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h4>Medical Records</h4>
+                    <p>Complete health history</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Dashboard</h4>
+                    <p>Real-time analytics</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lock"></i>
+                    <h4>Secure Login</h4>
+                    <p>Role-based access</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Responsive</h4>
+                    <p>Works on all devices</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Documentation Files</h2>
+            <p style="margin-bottom: 15px;">We've included comprehensive documentation to help you:</p>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 4px;">
+                    📖 <strong>README.md</strong> - Complete installation and feature guide
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 4px;">
+                    📖 <strong>INSTALLATION.md</strong> - Detailed setup instructions
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 4px;">
+                    📖 <strong>QUICK_START.txt</strong> - Quick reference guide
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 4px;">
+                    📖 <strong>PROJECT_SUMMARY.txt</strong> - Complete project overview
+                </li>
+                <li style="padding: 10px; background: #f9fafb; margin-bottom: 8px; border-radius: 4px;">
+                    📖 <strong>PROJECT_TREE.txt</strong> - Visual file structure
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card" style="text-align: center; background: #4f46e5; color: white;">
+            <h2 style="color: white;">Ready to Get Started?</h2>
+            <p style="font-size: 18px; margin: 20px 0;">Follow the steps above, then click System Check to verify everything is working!</p>
+            <a href="system-check.php" style="display: inline-block; margin-top: 20px; padding: 15px 40px; background: white; color: #4f46e5; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 18px;">
+                Run System Check
+            </a>
+        </div>
+    </div>
+</body>
+</html>

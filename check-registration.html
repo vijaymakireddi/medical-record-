@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Diagnostic - Medical Record System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+        .diagnostic-box {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e5e7eb;
+        }
+        .diagnostic-box h3 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .status-checking {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-pass {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .btn {
+            padding: 12px 24px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        .btn:hover { background: #4338ca; }
+        .btn-success { background: #10b981; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #ef4444; }
+        .btn-danger:hover { background: #dc2626; }
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        pre {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .loader {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Registration System Diagnostic</h1>
+        <p class="subtitle">This tool will help identify why registration is not working</p>
+        
+        <div class="diagnostic-box">
+            <h3>1. API Configuration Check</h3>
+            <p>Base URL: <strong id="baseUrl">Checking...</strong></p>
+            <p>Register Endpoint: <strong id="registerEndpoint">Checking...</strong></p>
+            <div id="configStatus" class="status status-checking">
+                <div class="loader"></div>
+                Checking...
+            </div>
+        </div>
+        
+        <div class="diagnostic-box">
+            <h3>2. Network Connectivity Test</h3>
+            <button class="btn" onclick="testNetwork()">Test Connection</button>
+            <div id="networkStatus"></div>
+        </div>
+        
+        <div class="diagnostic-box">
+            <h3>3. API Endpoint Test</h3>
+            <button class="btn" onclick="testEndpoint()">Test API Endpoint</button>
+            <div id="endpointStatus"></div>
+        </div>
+        
+        <div class="diagnostic-box">
+            <h3>4. Full Registration Test</h3>
+            <button class="btn btn-success" onclick="testFullRegistration()">Run Test Registration</button>
+            <div id="registrationStatus"></div>
+        </div>
+        
+        <div class="diagnostic-box">
+            <h3>5. Browser Console Check</h3>
+            <p>Open browser console to see detailed errors:</p>
+            <button class="btn" onclick="showConsoleInstructions()">How to Open Console</button>
+            <div id="consoleInstructions" style="display: none; margin-top: 10px;">
+                <p><strong>Windows/Linux:</strong> Press F12 or Ctrl+Shift+I</p>
+                <p><strong>Mac:</strong> Press Cmd+Option+I</p>
+                <p>Then click the "Console" tab</p>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <strong>ℹ️ Quick Checklist:</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>XAMPP Apache is running (green)</li>
+                <li>XAMPP MySQL is running (green)</li>
+                <li>Database imported in phpMyAdmin</li>
+                <li>Project in C:\xampp\htdocs\medical record\</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="register.html" class="btn btn-success">Go to Registration Page</a>
+            <a href="test-register.php" class="btn">Advanced Test Page</a>
+        </div>
+    </div>
+    
+    <script src="assets/js/config.js"></script>
+    <script>
+        // Check configuration
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('baseUrl').textContent = API_CONFIG.BASE_URL;
+            document.getElementById('registerEndpoint').textContent = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.REGISTER;
+            
+            const configStatus = document.getElementById('configStatus');
+            if (API_CONFIG.BASE_URL && API_CONFIG.ENDPOINTS.REGISTER) {
+                configStatus.className = 'status status-pass';
+                configStatus.innerHTML = '✓ Configuration loaded successfully';
+            } else {
+                configStatus.className = 'status status-fail';
+                configStatus.innerHTML = '✗ Configuration error';
+            }
+        });
+        
+        function testNetwork() {
+            const statusDiv = document.getElementById('networkStatus');
+            statusDiv.innerHTML = '<div class="status status-checking"><div class="loader"></div> Testing network...</div>';
+            
+            fetch(window.location.origin)
+                .then(response => {
+                    if (response.ok) {
+                        statusDiv.innerHTML = '<div class="status status-pass">✓ Network connection OK</div>';
+                    } else {
+                        statusDiv.innerHTML = '<div class="status status-fail">✗ Network issue detected</div>';
+                    }
+                })
+                .catch(error => {
+                    statusDiv.innerHTML = '<div class="status status-fail">✗ Cannot connect to server: ' + error.message + '</div>';
+                });
+        }
+        
+        function testEndpoint() {
+            const statusDiv = document.getElementById('endpointStatus');
+            const apiUrl = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.REGISTER;
+            
+            statusDiv.innerHTML = '<div class="status status-checking"><div class="loader"></div> Testing endpoint...</div>';
+            
+            console.log('Testing endpoint:', apiUrl);
+            
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data) {
+                    statusDiv.innerHTML = '<div class="status status-pass">✓ API endpoint accessible</div><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                } else {
+                    statusDiv.innerHTML = '<div class="status status-fail">✗ No response from API</div>';
+                }
+            })
+            .catch(error => {
+                console.error('Endpoint test error:', error);
+                let errorMsg = error.message;
+                if (error.message.includes('Failed to fetch')) {
+                    errorMsg = 'Cannot connect to API. Make sure XAMPP Apache is running.';
+                }
+                statusDiv.innerHTML = '<div class="status status-fail">✗ Endpoint error: ' + errorMsg + '</div><p style="margin-top:10px"><strong>Possible causes:</strong><br>1. XAMPP Apache not running<br>2. Wrong file path<br>3. CORS issue</p>';
+            });
+        }
+        
+        function testFullRegistration() {
+            const statusDiv = document.getElementById('registrationStatus');
+            const apiUrl = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.REGISTER;
+            
+            statusDiv.innerHTML = '<div class="status status-checking"><div class="loader"></div> Running test registration...</div>';
+            
+            const testData = {
+                full_name: 'Test User Diagnostic',
+                username: 'diagtest' + Date.now(),
+                email: 'diagtest' + Date.now() + '@example.com',
+                role: 'nurse',
+                password: 'test123456'
+            };
+            
+            console.log('Sending test registration:', testData);
+            
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(testData)
+            })
+            .then(response => {
+                console.log('Registration response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Registration response:', data);
+                
+                if (data.success) {
+                    statusDiv.innerHTML = '<div class="status status-pass">✓ REGISTRATION WORKS!</div><pre>' + JSON.stringify(data, null, 2) + '</pre><p style="margin-top:10px;color:#065f46"><strong>Success!</strong> Registration is working. Try on the registration page now.</p>';
+                } else {
+                    statusDiv.innerHTML = '<div class="status status-fail">✗ Registration failed: ' + data.message + '</div><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                }
+            })
+            .catch(error => {
+                console.error('Registration test error:', error);
+                let errorMsg = error.message;
+                let solution = '';
+                
+                if (error.message.includes('Failed to fetch')) {
+                    errorMsg = 'Cannot connect to registration API';
+                    solution = '<p style="margin-top:10px"><strong>Solutions:</strong><br>1. Start XAMPP Apache<br>2. Start XAMPP MySQL<br>3. Verify project is in C:\\xampp\\htdocs\\medical record\\<br>4. Check console (F12) for detailed errors</p>';
+                }
+                
+                statusDiv.innerHTML = '<div class="status status-fail">✗ Registration test failed: ' + errorMsg + '</div>' + solution;
+            });
+        }
+        
+        function showConsoleInstructions() {
+            const div = document.getElementById('consoleInstructions');
+            div.style.display = div.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

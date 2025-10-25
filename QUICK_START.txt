@@ -1,0 +1,149 @@
+===============================================
+  MEDICAL RECORD SYSTEM - QUICK START GUIDE
+===============================================
+
+📋 STEP-BY-STEP INSTALLATION
+
+1. INSTALL XAMPP
+   - Download from: https://www.apachefriends.org/
+   - Install to default location (C:\xampp)
+   - Launch XAMPP Control Panel
+
+2. START SERVICES
+   - Click "Start" next to Apache
+   - Click "Start" next to MySQL
+   - Both should show green status
+
+3. SETUP DATABASE
+   Option A - Using phpMyAdmin:
+   - Open browser: http://localhost/phpmyadmin
+   - Click "SQL" tab
+   - Open file: database/medical_records.sql
+   - Copy entire content and paste in SQL tab
+   - Click "Go"
+
+   Option B - Using Command Line:
+   - Open XAMPP Shell
+   - Type: cd "C:\Users\DELL\Desktop\medical record"
+   - Type: mysql -u root < database/medical_records.sql
+
+4. COPY PROJECT TO XAMPP
+   - Copy folder "medical record" 
+   - Paste to: C:\xampp\htdocs\
+   - Final path: C:\xampp\htdocs\medical record\
+
+5. ACCESS APPLICATION
+   - Open browser
+   - Go to: http://localhost/medical%20record/
+   - Login with:
+     Username: admin
+     Password: admin123
+
+===============================================
+  DEFAULT LOGIN CREDENTIALS
+===============================================
+
+Administrator:
+  Username: admin
+  Password: admin123
+
+Doctor:
+  Username: dr.smith
+  Password: admin123
+
+Nurse:
+  Username: nurse.jane
+  Password: admin123
+
+⚠️ CHANGE PASSWORDS AFTER FIRST LOGIN!
+
+===============================================
+  FEATURES
+===============================================
+
+✓ Patient Management (Add, Edit, Delete, Search)
+✓ Appointment Scheduling
+✓ Medical Records Management
+✓ Dashboard with Statistics
+✓ Responsive Design
+✓ Modern UI with Animations
+
+===============================================
+  TROUBLESHOOTING
+===============================================
+
+Problem: Cannot access website
+Solution: 
+- Check Apache is running (green in XAMPP)
+- Use URL: http://localhost/medical%20record/
+- Clear browser cache
+
+Problem: Database error
+Solution:
+- Check MySQL is running (green in XAMPP)
+- Verify database was imported
+- Re-run SQL file if needed
+
+Problem: Login not working
+Solution:
+- Check database has users
+- Clear browser cookies
+- Try default credentials above
+
+===============================================
+  FILE STRUCTURE
+===============================================
+
+medical record/
+├── api/              (Backend APIs)
+├── config/           (Database config)
+├── database/         (SQL files)
+├── assets/
+│   ├── css/         (Stylesheets)
+│   └── js/          (JavaScript)
+├── index.html       (Login page)
+├── dashboard.html   (Main dashboard)
+├── patients.html    (Patient management)
+├── appointments.html (Appointments)
+└── records.html     (Medical records)
+
+===============================================
+  CUSTOMIZATION
+===============================================
+
+Change Database Password:
+- Edit: config/database.php
+- Update $password variable
+
+Change Site Colors:
+- Edit: assets/css/style.css
+- Modify :root CSS variables
+
+Add New Users:
+- Go to phpMyAdmin
+- Select medical_record_system database
+- Insert into users table
+
+===============================================
+  SUPPORT
+===============================================
+
+Check README.md for detailed documentation
+Review browser console (F12) for errors
+Check XAMPP logs for server errors
+
+===============================================
+  SYSTEM REQUIREMENTS
+===============================================
+
+✓ Windows 7/8/10/11
+✓ XAMPP 7.4+ (PHP 7.4+, MySQL 5.7+)
+✓ Modern web browser
+✓ 2GB RAM minimum
+✓ 500MB free disk space
+
+===============================================
+
+Enjoy using the Medical Record System! 🏥
+
+===============================================

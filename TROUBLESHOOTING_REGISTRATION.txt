@@ -1,0 +1,323 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          REGISTRATION TROUBLESHOOTING GUIDE                                   ║
+║          Fix "Network Error" and "An Error Occurred"                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 COMMON ERRORS & SOLUTIONS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Network error occurred"
+❌ ERROR: "An error occurred. Please try again"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 1: Check XAMPP Services
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open XAMPP Control Panel
+2. Check Apache status:
+   □ Should show GREEN "Running"
+   □ If RED, click "Start"
+   
+3. Check MySQL status:
+   □ Should show GREEN "Running"
+   □ If RED, click "Start"
+
+4. If still not working:
+   □ Click "Stop" on both
+   □ Wait 5 seconds
+   □ Click "Start" on both again
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 2: Verify Database Connection
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open: http://localhost/phpmyadmin
+   
+2. Check if database exists:
+   □ Look for "medical_record_system" in left sidebar
+   □ If NOT found: Import database/medical_records.sql
+   
+3. Check users table:
+   □ Click "medical_record_system"
+   □ Click "users" table
+   □ Should see 3 default users (admin, dr.smith, nurse.jane)
+   
+4. If database missing:
+   □ Click "Import" in phpMyAdmin
+   □ Choose file: database/medical_records.sql
+   □ Click "Go"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 3: Test Registration System
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open test page:
+   URL: http://localhost/medical%20record/test-register.php
+   
+2. Click "Test API Endpoint" button
+   □ Should show "Endpoint accessible"
+   □ If error, check Apache is running
+   
+3. Click "Test Registration" button
+   □ Should show "Registration successful"
+   □ If error, check database connection
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 4: Check Browser Console
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open registration page
+2. Press F12 (or right-click → Inspect)
+3. Click "Console" tab
+4. Try registering again
+5. Look for errors in red
+
+Common Console Errors:
+
+ERROR: "Failed to fetch"
+FIX: Apache not running or wrong URL
+
+ERROR: "404 Not Found"
+FIX: File path incorrect, check project location
+
+ERROR: "500 Internal Server Error"
+FIX: PHP error, check database connection
+
+ERROR: "CORS policy"
+FIX: CORS headers issue (already fixed in files)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 5: Verify File Locations
+──────────────────────────────────────────────────────────────────────────────
+
+Check these files exist:
+
+✓ C:\xampp\htdocs\medical record\register.html
+✓ C:\xampp\htdocs\medical record\api\auth\register.php
+✓ C:\xampp\htdocs\medical record\assets\js\register.js
+✓ C:\xampp\htdocs\medical record\config\database.php
+
+If missing:
+□ Copy entire "medical record" folder to C:\xampp\htdocs\
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 6: Clear Browser Cache
+──────────────────────────────────────────────────────────────────────────────
+
+1. Press Ctrl + Shift + Delete
+2. Select "Cached images and files"
+3. Click "Clear data"
+4. Close and reopen browser
+5. Try registration again
+
+OR
+
+1. Press Ctrl + F5 (hard refresh)
+2. Try registration again
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 7: Check Database Configuration
+──────────────────────────────────────────────────────────────────────────────
+
+Edit: config/database.php
+
+Verify these settings:
+```php
+private $host = "localhost";       // ✓ Should be localhost
+private $db_name = "medical_record_system";  // ✓ Database name
+private $username = "root";        // ✓ Default XAMPP username
+private $password = "";            // ✓ Empty for XAMPP
+```
+
+If changed, update accordingly.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 8: Test API Directly
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open browser
+2. Go to: http://localhost/medical%20record/api/auth/register.php
+3. Should see JSON error (this is normal - means file is accessible)
+4. Should NOT see 404 or blank page
+
+If you see:
+- JSON error → Good! API is working
+- 404 Not Found → File path wrong
+- Blank page → PHP error, check Apache
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 9: Check PHP Errors
+──────────────────────────────────────────────────────────────────────────────
+
+1. Open: C:\xampp\php\php.ini
+2. Find: display_errors = Off
+3. Change to: display_errors = On
+4. Save file
+5. Restart Apache in XAMPP
+6. Try registration again
+7. Errors will now show on screen
+
+Remember to turn back to Off for production!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 SOLUTION 10: Use Different Browser
+──────────────────────────────────────────────────────────────────────────────
+
+Try registration in different browser:
+□ Google Chrome
+□ Mozilla Firefox
+□ Microsoft Edge
+
+This helps identify browser-specific issues.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 STEP-BY-STEP DEBUGGING
+──────────────────────────────────────────────────────────────────────────────
+
+Follow these steps in order:
+
+Step 1: XAMPP Running?
+□ Open XAMPP Control Panel
+□ Apache = GREEN
+□ MySQL = GREEN
+
+Step 2: Database Imported?
+□ Open phpMyAdmin
+□ medical_record_system exists?
+□ users table has 3 rows?
+
+Step 3: Files in Correct Location?
+□ Project in C:\xampp\htdocs\medical record\
+□ All files present?
+
+Step 4: Browser Console Clear?
+□ Press F12
+□ No errors in Console tab?
+
+Step 5: Test Page Works?
+□ Open test-register.php
+□ All tests pass?
+
+Step 6: Clear Cache?
+□ Ctrl + Shift + Delete
+□ Clear cache
+□ Try again
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 QUICK FIX CHECKLIST
+──────────────────────────────────────────────────────────────────────────────
+
+□ XAMPP Apache running (green)
+□ XAMPP MySQL running (green)
+□ Database imported in phpMyAdmin
+□ Project in C:\xampp\htdocs\medical record\
+□ Browser cache cleared
+□ Console shows no errors (F12)
+□ Test page (test-register.php) works
+□ API endpoint accessible
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 STILL NOT WORKING?
+──────────────────────────────────────────────────────────────────────────────
+
+Try this manual test:
+
+1. Open test-register.php:
+   http://localhost/medical%20record/test-register.php
+
+2. Click all test buttons
+
+3. Check which test fails
+
+4. Follow solution for that specific test
+
+5. If all tests pass but registration still fails:
+   - Check browser console (F12)
+   - Look for JavaScript errors
+   - Check Network tab for failed requests
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 DETAILED ERROR MESSAGES
+──────────────────────────────────────────────────────────────────────────────
+
+The system now shows detailed errors. When you see an error:
+
+1. Read the error message carefully
+2. Check browser console (F12)
+3. Look at the "Network" tab in F12
+4. Find the request to "register.php"
+5. Check the response
+
+Common responses:
+
+200/201 = Success
+400 = Validation error (read message)
+500 = Server error (check database)
+404 = File not found (check file path)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ AFTER FIXING
+──────────────────────────────────────────────────────────────────────────────
+
+Once fixed, test registration:
+
+1. Go to: http://localhost/medical%20record/register.html
+
+2. Fill form:
+   Full Name: Test User
+   Username: testuser123
+   Email: test@example.com
+   Role: Nurse
+   Password: test123
+   Confirm: test123
+   ☑ Agree
+
+3. Click Register
+
+4. Should see: "Registration successful! Redirecting..."
+
+5. Should redirect to login page
+
+6. Login with: testuser123 / test123
+
+7. Should access dashboard
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 SUCCESS INDICATORS
+──────────────────────────────────────────────────────────────────────────────
+
+You'll know it's working when:
+
+✓ Green success message appears
+✓ "Redirecting to login..." shows
+✓ Automatically goes to login page
+✓ Can login with new credentials
+✓ Access dashboard successfully
+✓ User appears in database
+
+═══════════════════════════════════════════════════════════════════════════════
+
+For more help:
+- Check README.md
+- Check REGISTRATION_GUIDE.txt
+- Run system-check.php
+- Run test-register.php
+
+═══════════════════════════════════════════════════════════════════════════════

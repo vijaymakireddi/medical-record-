@@ -1,0 +1,366 @@
+===============================================
+  REGISTRATION SYSTEM - USER GUIDE
+===============================================
+
+📋 HOW TO REGISTER A NEW USER
+
+The Medical Record System now includes a complete
+registration system for new users to create accounts.
+
+===============================================
+  REGISTRATION OPTIONS
+===============================================
+
+OPTION 1 - Self Registration (Recommended)
+------------------------------------------
+1. Open your browser
+2. Go to: http://localhost/medical%20record/register.html
+3. Fill in all required fields:
+   - Full Name
+   - Username (3-20 characters, letters/numbers/_)
+   - Email Address
+   - Role (Doctor, Nurse, or Receptionist)
+   - Password (minimum 6 characters)
+   - Confirm Password
+4. Check "I agree to Terms & Conditions"
+5. Click "Register" button
+6. Upon success, you'll be redirected to login
+
+OPTION 2 - Login Page Link
+---------------------------
+1. Go to the login page
+2. Click "Register here" link at the bottom
+3. Complete the registration form
+4. Return to login after successful registration
+
+OPTION 3 - Direct Database (Admin Only)
+----------------------------------------
+For administrators who need to create accounts directly:
+1. Go to phpMyAdmin
+2. Select medical_record_system database
+3. Insert into users table manually
+4. Remember to hash passwords!
+
+===============================================
+  REGISTRATION REQUIREMENTS
+===============================================
+
+✓ Full Name: Your complete name
+✓ Username: 
+  - 3-20 characters long
+  - Letters, numbers, underscore only
+  - Must be unique
+  
+✓ Email: 
+  - Valid email format
+  - Must be unique
+  
+✓ Role: Select one of:
+  - Doctor
+  - Nurse  
+  - Receptionist
+  - (Admin can only be created via database)
+  
+✓ Password:
+  - Minimum 6 characters
+  - Case sensitive
+  - Must match confirmation
+  
+✓ Terms: Must agree to proceed
+
+===============================================
+  PASSWORD SECURITY
+===============================================
+
+✓ Passwords are hashed using bcrypt
+✓ Stored securely in database
+✓ Cannot be retrieved (only reset)
+✓ Minimum 6 characters required
+✓ Recommend using strong passwords:
+  - Mix of letters, numbers, symbols
+  - Avoid common words
+  - Don't reuse passwords
+
+===============================================
+  ROLES & PERMISSIONS
+===============================================
+
+DOCTOR
+------
+- Full access to medical records
+- Can create/edit patient records
+- Schedule appointments
+- View all patient information
+
+NURSE
+-----
+- Access to patient records
+- Update patient information
+- Schedule appointments
+- View medical history
+
+RECEPTIONIST
+------------
+- Patient registration
+- Appointment scheduling
+- Basic patient information access
+- View appointment calendar
+
+ADMIN (Database Only)
+---------------------
+- Full system access
+- User management
+- All CRUD operations
+- System configuration
+
+===============================================
+  VALIDATION FEATURES
+===============================================
+
+✓ Real-time password matching
+✓ Username format validation
+✓ Email format validation
+✓ Duplicate username detection
+✓ Duplicate email detection
+✓ Password strength checking
+✓ Required field validation
+✓ Role selection validation
+
+===============================================
+  AFTER REGISTRATION
+===============================================
+
+1. You'll see success message
+2. Automatically redirected to login page
+3. Login with your new credentials:
+   - Username: [your username]
+   - Password: [your password]
+4. Access the dashboard
+
+===============================================
+  TROUBLESHOOTING
+===============================================
+
+Problem: "Username already exists"
+Solution: Choose a different username
+
+Problem: "Email already registered"
+Solution: Use a different email address
+
+Problem: "Passwords do not match"
+Solution: Ensure both password fields are identical
+
+Problem: Registration button doesn't work
+Solution: 
+- Check all fields are filled
+- Ensure you agreed to terms
+- Check browser console for errors
+
+Problem: Can't access registration page
+Solution:
+- Verify XAMPP is running
+- Check URL: http://localhost/medical%20record/register.html
+- Ensure database is imported
+
+===============================================
+  DEFAULT ACCOUNTS
+===============================================
+
+For testing, you can use these default accounts:
+
+Administrator:
+Username: admin
+Password: admin123
+Role: Administrator
+
+Doctor:
+Username: dr.smith
+Password: admin123
+Role: Doctor
+
+Nurse:
+Username: nurse.jane
+Password: admin123
+Role: Nurse
+
+⚠️ Change these passwords in production!
+
+===============================================
+  ADMIN USER CREATION
+===============================================
+
+To create an ADMIN user (via database):
+
+1. Go to phpMyAdmin
+2. Select medical_record_system database
+3. Click users table
+4. Click Insert
+5. Fill in:
+   - username: [your_admin_username]
+   - password: [use password_hash function]
+   - email: [admin_email@domain.com]
+   - full_name: [Administrator Name]
+   - role: admin
+   - is_active: 1
+
+To hash password in PHP:
+<?php
+echo password_hash('your_password', PASSWORD_DEFAULT);
+?>
+
+===============================================
+  SECURITY NOTES
+===============================================
+
+✓ All passwords are encrypted
+✓ Session-based authentication
+✓ HTTPS recommended for production
+✓ Change default passwords immediately
+✓ Use strong passwords
+✓ Don't share credentials
+✓ Log out when finished
+✓ Regular password updates recommended
+
+===============================================
+  FREQUENTLY ASKED QUESTIONS
+===============================================
+
+Q: Can I register as Admin?
+A: No, Admin accounts must be created via database
+   for security reasons.
+
+Q: What if I forget my password?
+A: Currently, contact administrator to reset.
+   (Password reset feature can be added)
+
+Q: Can I change my role later?
+A: Only administrators can change user roles
+   via database.
+
+Q: How do I delete my account?
+A: Contact administrator or delete via database
+   users table.
+
+Q: Can I use same email for multiple accounts?
+A: No, each email must be unique.
+
+Q: Is my data secure?
+A: Yes, passwords are hashed and data is stored
+   securely in MySQL database.
+
+===============================================
+  TESTING THE REGISTRATION
+===============================================
+
+Test Steps:
+1. Go to register.html
+2. Fill form with test data:
+   Full Name: Test User
+   Username: testuser
+   Email: test@example.com
+   Role: Nurse
+   Password: test123
+   Confirm: test123
+   ✓ Agree to terms
+3. Click Register
+4. Check for success message
+5. Try logging in with new credentials
+
+===============================================
+  FEATURES INCLUDED
+===============================================
+
+✓ Complete registration form
+✓ Input validation (client & server)
+✓ Password strength checking
+✓ Password confirmation matching
+✓ Duplicate detection
+✓ Email validation
+✓ Username format validation
+✓ Role selection
+✓ Success/error messages
+✓ Automatic login redirect
+✓ Responsive design
+✓ Secure password hashing
+✓ Database integration
+
+===============================================
+  TECHNICAL DETAILS
+===============================================
+
+Frontend: register.html
+Backend: api/auth/register.php
+JavaScript: assets/js/register.js
+Database: users table
+Encryption: bcrypt (PASSWORD_DEFAULT)
+
+API Endpoint: POST /api/auth/register.php
+Required Fields:
+- full_name
+- username
+- email
+- role
+- password
+
+Response: JSON
+{
+  "success": true/false,
+  "message": "...",
+  "data": {...}
+}
+
+===============================================
+  CUSTOMIZATION
+===============================================
+
+To modify registration:
+
+1. Add/Remove Fields:
+   Edit: register.html (form)
+   Edit: register.js (validation)
+   Edit: register.php (processing)
+
+2. Change Validation Rules:
+   Edit: register.js (client-side)
+   Edit: register.php (server-side)
+
+3. Add Email Verification:
+   - Implement in register.php
+   - Send verification email
+   - Add verification endpoint
+
+4. Add Password Reset:
+   - Create reset form
+   - Implement reset endpoint
+   - Send reset email
+
+===============================================
+  NEXT STEPS
+===============================================
+
+After Setting Up Registration:
+
+1. ✓ Test registration with sample user
+2. ✓ Test login with new user
+3. ✓ Verify user appears in database
+4. ✓ Check user can access dashboard
+5. ✓ Customize as needed
+6. ✓ Add email verification (optional)
+7. ✓ Implement password reset (optional)
+8. ✓ Deploy to production
+
+===============================================
+
+For more information, see:
+- README.md (Complete documentation)
+- INSTALLATION.md (Setup guide)
+- System requires XAMPP with MySQL
+
+===============================================
+
+Registration System Ready! 🎉
+
+Users can now register and login to access
+the Medical Record System!
+
+===============================================

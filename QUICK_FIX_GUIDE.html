@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Fix - Registration Not Working</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #ef4444;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 32px;
+        }
+        .alert-box {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .alert-box h2 {
+            color: #991b1b;
+            margin-bottom: 10px;
+        }
+        .alert-box p {
+            color: #7f1d1d;
+            line-height: 1.6;
+        }
+        .solution-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .solution-box h2 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #10b981;
+        }
+        .step h3 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-number {
+            background: #10b981;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .step ol, .step ul {
+            margin-left: 40px;
+            margin-top: 10px;
+        }
+        .step li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .code-box {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison-box {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .wrong {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+        }
+        .correct {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+        }
+        .comparison h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .wrong h4 { color: #991b1b; }
+        .correct h4 { color: #065f46; }
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Registration Error - Quick Fix Guide</h1>
+        <p style="color: #6b7280; margin-bottom: 30px;">Let's fix the "Cannot connect to server" error!</p>
+        
+        <div class="alert-box">
+            <h2>❌ The Problem</h2>
+            <p><strong>Error Message:</strong> "Cannot connect to server. Please ensure XAMPP is running and the database is configured correctly."</p>
+            <p style="margin-top: 10px;"><strong>Why This Happens:</strong> Your project is in the wrong location. It's on your Desktop, but XAMPP needs it in its htdocs folder!</p>
+        </div>
+        
+        <div class="comparison">
+            <div class="comparison-box wrong">
+                <h4>❌ Current Location (WRONG)</h4>
+                <div class="code-box">C:\Users\DELL\Desktop\medical record\</div>
+                <p style="margin-top: 10px; color: #7f1d1d;">PHP files can't run from here!</p>
+            </div>
+            <div class="comparison-box correct">
+                <h4>✅ Required Location (CORRECT)</h4>
+                <div class="code-box">C:\xampp\htdocs\medical record\</div>
+                <p style="margin-top: 10px; color: #065f46;">PHP files work perfectly here!</p>
+            </div>
+        </div>
+        
+        <div class="solution-box">
+            <h2>✅ The Solution - 3 Easy Steps</h2>
+            
+            <div class="step">
+                <h3>
+                    <span class="step-number">1</span>
+                    Move Project to XAMPP Directory
+                </h3>
+                <p><strong>Easiest Method - Use the Batch File:</strong></p>
+                <ol>
+                    <li>Find the file: <strong>MOVE_TO_XAMPP.bat</strong> (in your project folder)</li>
+                    <li>Double-click it to run</li>
+                    <li>Wait for "Copy Complete!" message</li>
+                    <li>Close the window</li>
+                </ol>
+                
+                <p style="margin-top: 15px;"><strong>Alternative - Manual Copy:</strong></p>
+                <ol>
+                    <li>Open File Explorer (Windows + E)</li>
+                    <li>Go to: <code>C:\Users\DELL\Desktop\</code></li>
+                    <li>Find folder: <strong>medical record</strong></li>
+                    <li>Right-click → Copy (or Ctrl+C)</li>
+                    <li>Go to: <code>C:\xampp\htdocs\</code></li>
+                    <li>Right-click → Paste (or Ctrl+V)</li>
+                    <li>Wait for copy to finish</li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h3>
+                    <span class="step-number">2</span>
+                    Start XAMPP Services
+                </h3>
+                <ol>
+                    <li>Open <strong>XAMPP Control Panel</strong></li>
+                    <li>Click <strong>"Start"</strong> next to <strong>Apache</strong></li>
+                    <li>Wait until it turns <strong>GREEN</strong> (says "Running")</li>
+                    <li>Click <strong>"Start"</strong> next to <strong>MySQL</strong></li>
+                    <li>Wait until it turns <strong>GREEN</strong> (says "Running")</li>
+                </ol>
+                <p style="margin-top: 10px; color: #065f46;"><strong>✓ Both must be GREEN before proceeding!</strong></p>
+            </div>
+            
+            <div class="step">
+                <h3>
+                    <span class="step-number">3</span>
+                    Import Database & Test
+                </h3>
+                <ol>
+                    <li>Open browser</li>
+                    <li>Go to: <code>http://localhost/phpmyadmin</code></li>
+                    <li>Click <strong>"Import"</strong> tab</li>
+                    <li>Click <strong>"Choose File"</strong></li>
+                    <li>Navigate to: <code>C:\xampp\htdocs\medical record\database\</code></li>
+                    <li>Select: <strong>medical_records.sql</strong></li>
+                    <li>Click <strong>"Go"</strong> button</li>
+                    <li>Wait for success message</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #1e40af; margin-bottom: 10px;">🎯 After Moving - Use These URLs</h3>
+            <p style="color: #1f2937; margin-bottom: 10px;"><strong>Always use http://localhost/ (not file:///)</strong></p>
+            <div class="code-box">
+✅ http://localhost/medical%20record/register.html
+✅ http://localhost/medical%20record/
+✅ http://localhost/medical%20record/dashboard.html
+            </div>
+            <p style="color: #991b1b; margin-top: 10px;"><strong>❌ Never use:</strong></p>
+            <div class="code-box" style="background: #fee2e2; color: #991b1b;">
+❌ file:///C:/Users/DELL/Desktop/medical%20record/...
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; padding-top: 30px; border-top: 2px solid #e5e7eb;">
+            <h3 style="margin-bottom: 20px; color: #1f2937;">Ready to Test?</h3>
+            <p style="margin-bottom: 20px; color: #6b7280;">After completing all 3 steps above, click here:</p>
+            <a href="http://localhost/medical%20record/register.html" class="btn" target="_blank">
+                ✅ Test Registration Now
+            </a>
+            <a href="http://localhost/medical%20record/check-registration.html" class="btn" target="_blank">
+                🔍 Run Diagnostic
+            </a>
+        </div>
+        
+        <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin-top: 30px;">
+            <h4 style="color: #1f2937; margin-bottom: 10px;">📋 Quick Checklist</h4>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 8px; margin-bottom: 5px;">☐ Project copied to C:\xampp\htdocs\medical record\</li>
+                <li style="padding: 8px; margin-bottom: 5px;">☐ Apache running (GREEN in XAMPP)</li>
+                <li style="padding: 8px; margin-bottom: 5px;">☐ MySQL running (GREEN in XAMPP)</li>
+                <li style="padding: 8px; margin-bottom: 5px;">☐ Database imported in phpMyAdmin</li>
+                <li style="padding: 8px; margin-bottom: 5px;">☐ Accessing via http://localhost/medical%20record/</li>
+            </ul>
+        </div>
+        
+        <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin-top: 20px;">
+            <h4 style="color: #92400e; margin-bottom: 10px;">⚡ Quick Test After Moving</h4>
+            <p style="color: #78350f;">
+                1. Open: <strong>http://localhost/medical%20record/</strong><br>
+                2. If you see the login page → Good! Project moved correctly ✅<br>
+                3. If you see 404 error → Check folder name and location ❌<br>
+                4. Try registering a test user to confirm it works!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
